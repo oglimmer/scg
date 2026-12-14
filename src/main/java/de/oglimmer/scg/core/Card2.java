@@ -31,11 +31,11 @@ public class Card2 extends TargetableCard {
 	}
 
 	private void addMsg(Player player, Player targetPlayer, Card targetPlayersHandCard) {
-		String msgPlayer = "The player " + targetPlayer.getDisplayName() + " has " + targetPlayersHandCard.getName()
-				+ " in his hand.";
-		String msgTargetPlayer = "The player " + player.getDisplayName() + " used " + getName() + " to see your hand.";
-		String msgOthers = "The player " + player.getDisplayName() + " looked at player "
-				+ targetPlayer.getDisplayName() + "'s hand with " + getName() + ".";
+		String msgPlayer = "You played " + getName() + " on " + targetPlayer.getDisplayName() + ". Their card is "
+				+ targetPlayersHandCard.getName() + ".";
+		String msgTargetPlayer = player.getDisplayName() + " played " + getName() + " and looked at your card.";
+		String msgOthers = player.getDisplayName() + " played " + getName() + " and looked at "
+				+ targetPlayer.getDisplayName() + "'s card.";
 		Messages.addTo(msgPlayer, player);
 		Messages.addTo(msgTargetPlayer, targetPlayer);
 		Messages.addNotTo(msgOthers, player, targetPlayer);

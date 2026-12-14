@@ -1,0 +1,8 @@
+apiVersion: v2
+name: scg
+description: SCG, a small card game played on Discord, with its rules page
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+maintainers:
+  - name: oglimmer

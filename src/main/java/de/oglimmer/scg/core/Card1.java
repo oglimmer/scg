@@ -86,36 +86,32 @@ public class Card1 extends TargetableCard {
 		}
 
 		void addMsgMiss() {
-			String msgPlayer = String.format("Your guess (%s) for %s was wrong.", guessedCard.getName(),
-					targetPlayer.getDisplayName());
-			String msgTargetPlayer = String.format(
-					"The player %s has tried to kill you with %s, but failed. He guessed %s.", player.getDisplayName(),
-					getName(), guessedCard.getName());
-			String msgOthers = String.format(
-					"The player %s has tried to kill the player %s with %s, but failed. The wrong guess was "
-							+ guessedCard.getName() + ".", player.getDisplayName(), targetPlayer.getDisplayName(),
-					getName());
+			String msgPlayer = String.format("You played %s on %s and guessed %s. Wrong guess.", getName(),
+					targetPlayer.getDisplayName(), guessedCard.getName());
+			String msgTargetPlayer = String.format("%s played %s on you and guessed %s. Wrong guess, you are safe.",
+					player.getDisplayName(), getName(), guessedCard.getName());
+			String msgOthers = String.format("%s played %s on %s and guessed %s. Wrong guess.",
+					player.getDisplayName(), getName(), targetPlayer.getDisplayName(), guessedCard.getName());
 			addMessages(msgPlayer, msgTargetPlayer, msgOthers);
 		}
 
 		void addMsgTargetDead() {
-			String msgPlayer = String.format("Your guess (%s) was right. Player " + targetPlayer.getDisplayName()
-					+ " dead.", guessedCard.getName());
-			String msgTargetPlayer = String.format("The player %s has killed you with %s.", player.getDisplayName(),
-					getName());
-			String msgOthers = String.format("The player %s has killed the player %s with %s. Guess %s was correct.",
-					player.getDisplayName(), targetPlayer.getDisplayName(), getName(), guessedCard.getName());
+			String msgPlayer = String.format("You played %s on %s and guessed %s. Correct! %s is out.", getName(),
+					targetPlayer.getDisplayName(), guessedCard.getName(), targetPlayer.getDisplayName());
+			String msgTargetPlayer = String.format("%s played %s on you and guessed your %s. You are out.",
+					player.getDisplayName(), getName(), guessedCard.getName());
+			String msgOthers = String.format("%s played %s on %s and guessed %s. Correct! %s is out.",
+					player.getDisplayName(), getName(), targetPlayer.getDisplayName(), guessedCard.getName(),
+					targetPlayer.getDisplayName());
 			addMessages(msgPlayer, msgTargetPlayer, msgOthers);
 		}
 
 		void addMsgError() {
-			String msgPlayer = String.format("Bad guess. %s is not allowed.", getName());
-			String msgTargetPlayer = String.format(
-					"The player %s has tried to kill you with %s, but failed as he guessed %s.",
+			String msgPlayer = String.format("You cannot guess %s. Nothing happened.", getName());
+			String msgTargetPlayer = String.format("%s played %s on you, but guessed %s. Nothing happened.",
 					player.getDisplayName(), getName(), getName());
-			String msgOthers = String.format(
-					"The player %s has tried to kill the player %s with %s, but failed as he guessed %s.",
-					player.getDisplayName(), targetPlayer.getDisplayName(), getName(), getName());
+			String msgOthers = String.format("%s played %s on %s, but guessed %s. Nothing happened.",
+					player.getDisplayName(), getName(), targetPlayer.getDisplayName(), getName());
 			addMessages(msgPlayer, msgTargetPlayer, msgOthers);
 		}
 	}

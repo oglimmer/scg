@@ -19,9 +19,9 @@ public abstract class TargetableCard extends Card {
 	}
 
 	private void addMessageNoEffect() {
-		Messages.addTo("You have played " + getName() + " against your self, but this has no effect.", getOwner());
-		Messages.addNotTo("Player " + getOwner().getDisplayName() + " played " + getName()
-				+ " against himself, but this had no effect.", getOwner());
+		Messages.addTo("You played " + getName() + " on yourself. Nothing happened.", getOwner());
+		Messages.addNotTo(getOwner().getDisplayName() + " played " + getName() + " on themselves. Nothing happened.",
+				getOwner());
 	}
 
 	public abstract void playOnTarget(Player targetPlayer, Integer targetCardNo);

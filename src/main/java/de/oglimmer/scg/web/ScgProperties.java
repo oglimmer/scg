@@ -4,6 +4,8 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Properties;
 
 import lombok.SneakyThrows;
@@ -41,76 +43,40 @@ public enum ScgProperties {
 		}
 	}
 
-	public String getSmtpHost() {
-		return prop.getProperty("smtp.host", null);
+	/** A setting from the env var (e.g. cards.dir -> CARDS_DIR), else from scg.properties. */
+	private String get(String key, String defaultValue) {
+		String env = System.getenv(key.toUpperCase().replace('.', '_'));
+		return env != null && !env.isBlank() ? env : prop.getProperty(key, defaultValue);
 	}
 
-	public int getSmtpPort() {
-		return Integer.parseInt(prop.getProperty("smtp.port", "-1"));
+	public String getDiscordToken() {
+		return get("discord.token", "");
 	}
 
-	public String getSmtpUser() {
-		return prop.getProperty("smtp.user", null);
-	}
-
-	public String getSmtpPassword() {
-		return prop.getProperty("smtp.password", null);
-	}
-
-	public boolean getSmtpSSL() {
-		return Boolean.parseBoolean(prop.getProperty("smtp.ssl", "FALSE"));
-	}
-
-	public boolean getSmtpEnabled() {
-		return Boolean.parseBoolean(prop.getProperty("smtp.enabled", "FALSE"));
-	}
-
-	public boolean getInboudEmailEnabled() {
-		return Boolean.parseBoolean(prop.getProperty("inbound.enabled", "FALSE"));
-	}
-
-	public String getSmtpFrom() {
-		return prop.getProperty("smtp.from", null);
-	}
-
-	public String getSmtpReplyToEmail() {
-		return prop.getProperty("smtp.reply.email", null);
-	}
-
-	public String getSmtpReplyToName() {
-		return prop.getProperty("smtp.reply.name", null);
-	}
-
-	public String getImapHost() {
-		return prop.getProperty("imap.host", null);
-	}
-
-	public String getImapUser() {
-		return prop.getProperty("imap.user", null);
-	}
-
-	public String getImapPassword() {
-		return prop.getProperty("imap.password", null);
+	/** Checkout of the private card set (scg-private), or empty for the generic cards */
+	public String getCardsDir() {
+		return get("cards.dir", "");
 	}
 
 	public String getBackupDir() {
-		return prop.getProperty("backup.dir", null);
+		return get("backup.dir", null);
 	}
 
-	public String getHttpHost() {
-		return prop.getProperty("http.host", null);
+	public String getRulesUrl() {
+		return get("rules.url", "https://scg.oglimmer.com/");
 	}
 
 	public String getTheme() {
-		return prop.getProperty("theme", null);
+		return get("theme", null);
 	}
 
-	public String getMessageHandler() {
-		return prop.getProperty("message.handler", "mbox");
-	}
-
-	public String getMboxFile() {
-		return prop.getProperty("mbox.file", null);
+	/** A file of the private card set (cards.dir), or null if there is none. */
+	public Path cardFile(String pathInCardsDir) {
+		if (getCardsDir().isBlank()) {
+			return null;
+		}
+		Path path = Path.of(getCardsDir(), pathInCardsDir);
+		return Files.exists(path) ? path : null;
 	}
 
 }

@@ -2,6 +2,8 @@ package de.oglimmer.scg.web;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Properties;
 
 import lombok.extern.slf4j.Slf4j;
@@ -18,7 +20,9 @@ public enum Theme {
 
 	private void loadTheme() {
 		String themeName = ScgProperties.INSTANCE.getTheme();
-		try (InputStream is = this.getClass().getResourceAsStream("/" + themeName + ".theme")) {
+		Path privateTheme = ScgProperties.INSTANCE.cardFile("src/main/resources/" + themeName + ".theme");
+		try (InputStream is = privateTheme != null ? Files.newInputStream(privateTheme)
+				: getClass().getResourceAsStream("/" + themeName + ".theme")) {
 			if (is != null) {
 				prop.load(is);
 			} else {

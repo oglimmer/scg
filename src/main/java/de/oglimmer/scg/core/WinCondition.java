@@ -52,11 +52,11 @@ public class WinCondition {
 		}
 
 		private void addPlayerAsWinner(Player p) {
-			winner += ", " + p.getEmail();
+			winner += ", " + p.getName();
 		}
 
 		private void newBestPlayer(Player p, int handCardNo) {
-			winner = p.getEmail();
+			winner = p.getName();
 			maxCardNo = handCardNo;
 		}
 	}
@@ -78,7 +78,7 @@ public class WinCondition {
 
 		private void checkPlayer(Player p) {
 			if (!p.isDead()) {
-				aPlayerAlive = p.getEmail();
+				aPlayerAlive = p.getName();
 				playerAlive++;
 			}
 		}

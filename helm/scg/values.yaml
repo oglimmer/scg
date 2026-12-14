@@ -1,0 +1,36 @@
+image:
+  repository: registry.oglimmer.com/scg
+  tag: latest
+  pullPolicy: Always
+
+imagePullSecrets:
+  - name: oglimmerregistrykey
+
+# Card theme. The image must hold it (oglimmer.sh sets it from the private card files).
+theme: Generic
+
+# Existing Secret with the key DISCORD_TOKEN (oglimmer.sh seal makes it). Without it the bot stays off.
+discordSecret: scg-discord
+
+# Running games are saved here, so they survive a restart.
+persistence:
+  enabled: true
+  size: 100Mi
+  storageClass: ""
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 300Mi
+  limits:
+    cpu: "1"
+    memory: 768Mi
+
+ingress:
+  enabled: true
+  annotations:
+    cert-manager.io/cluster-issuer: "oglimmer-com-dns"
+  hosts:
+    - scg.oglimmer.com
+    - scg.oglimmer.de
+  tlsSecretName: tls-scg-ingress-dns

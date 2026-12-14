@@ -18,7 +18,7 @@ public class Card7 extends Card {
 	}
 
 	private void addMsg(Player player) {
-		Messages.addTo("You have played " + getName() + ".", player);
-		Messages.addNotTo("Player " + player.getDisplayName() + " played " + getName() + ".", player);
+		Messages.addTo("You played " + getName() + ".", player);
+		Messages.addNotTo(player.getDisplayName() + " played " + getName() + ".", player);
 	}
 }

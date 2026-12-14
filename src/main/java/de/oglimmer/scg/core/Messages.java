@@ -42,6 +42,9 @@ public class Messages implements Serializable {
 
 	private final Game game;
 
+	/** number of messages already shown to the player */
+	private int seen;
+
 	public Messages(Game game) {
 		this.game = game;
 	}
@@ -50,31 +53,22 @@ public class Messages implements Serializable {
 		messages.add(new Message(msg, game.getTurn().getTurnNo()));
 	}
 
-	public String getLastTurn() {
-		StringBuilder buff = new StringBuilder();
-		for (Message msg : messages) {
-			if (game.getTurn().getTurnNo() - 1 == msg.getTurn()) {
-				buff.append(msg.getMsg()).append(PrinterGamePlan.CR);
-			}
+	/**
+	 * @return the messages this player has not seen yet; marks them as seen
+	 */
+	public List<String> getUnseen() {
+		List<String> unseen = new ArrayList<>();
+		for (Message msg : messages.subList(seen, messages.size())) {
+			unseen.add(msg.getMsg());
 		}
-		if (buff.length() == 0) {
-			buff.append("Nothing happened.");
-		}
-		return buff.toString();
+		seen = messages.size();
+		return unseen;
 	}
 
 	public String getAll() {
 		StringBuilder buff = new StringBuilder();
 		for (Message msg : messages) {
 			buff.append("* ").append(msg.getMsg()).append(PrinterGamePlan.CR);
-		}
-		return buff.toString();
-	}
-
-	public String getAllHtml() {
-		StringBuilder buff = new StringBuilder();
-		for (Message msg : messages) {
-			buff.append("<li>").append(msg.getMsg()).append("</li>");//append(msg.getTurn()).append(" - ")
 		}
 		return buff.toString();
 	}

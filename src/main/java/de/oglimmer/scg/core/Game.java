@@ -19,7 +19,7 @@ import de.oglimmer.scg.web.ScgProperties;
 @Slf4j
 public class Game implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 2L;
 
 	private String id = Integer.toHexString((int) (Math.random() * 1000000));
 
@@ -32,6 +32,9 @@ public class Game implements Serializable {
 	private Turn turn = new Turn(this);
 
 	private boolean autoSave;
+
+	/** Discord channel where the game was started */
+	private String channelId;
 
 	private void readObject(ObjectInputStream ios) throws ClassNotFoundException, IOException {
 		ios.defaultReadObject();
@@ -60,8 +63,8 @@ public class Game implements Serializable {
 		return null;
 	}
 
-	public Player addPlayer(String email) {
-		Player newPlayer = new Player(players.size(), email, this);
+	public Player addPlayer(String name) {
+		Player newPlayer = new Player(players.size(), name, this);
 		players.add(newPlayer);
 		return newPlayer;
 	}

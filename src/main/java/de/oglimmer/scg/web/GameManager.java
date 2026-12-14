@@ -50,6 +50,10 @@ public enum GameManager {
 	public void restoreSavedGames() {
 		File backupDir = new File(ScgProperties.INSTANCE.getBackupDir());
 		File[] listFiles = backupDir.listFiles(new _FilenameFilter());
+		if (listFiles == null) {
+			log.warn("Backup dir {} not readable, no games restored", backupDir);
+			return;
+		}
 		for (File file : listFiles) {
 			loadGame(file);
 		}

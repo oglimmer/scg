@@ -17,7 +17,7 @@ public class PrinterPlayerPlan {
 
 	public void addPlayer() {
 		if (!player.isCurrentPlayer()) {
-			buff.append(player.getEmail()).append(" (").append(player.getNo()).append(") is ");
+			buff.append(player.getName()).append(" (").append(player.getNo()).append(") is ");
 		} else {
 			buff.append("You are ");
 		}

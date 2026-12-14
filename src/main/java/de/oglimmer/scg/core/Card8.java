@@ -24,8 +24,8 @@ public class Card8 extends Card {
 	}
 
 	private void addMsg(Player player) {
-		Messages.addTo("You have played " + getName() + " and therefore died.", player);
-		Messages.addNotTo("Player " + player.getDisplayName() + " played " + getName() + " and therefore died.", player);
+		Messages.addTo("You dropped " + getName() + ". You are out.", player);
+		Messages.addNotTo(player.getDisplayName() + " dropped " + getName() + " and is out.", player);
 	}
 
 }

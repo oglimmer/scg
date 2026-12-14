@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: scg-discord
+  namespace: default
+spec:
+  encryptedData:
+    DISCORD_TOKEN: AgBfIXZLdRIbIDuydvrn+Jd5xRyNTvztyXcSxdWVEt0DOM57aSjTx7tjN4hGNuIgkY9wrppXoqPp9SAJth6HwEHZ1zV8jWftTRe0La2EuA8HBnC2WGlNqvvEnC2+oX3oRmpjoP+yzX5UFFTQ0vmDr4nnut1a97FHoEx8LOB7NUhdaQZSGO2UqbYAalqpX/ydGXdbftdJePg7vuX1s1LLprnE1G93CcMA3YlW5H6l4MXSGeeD5ndHzUTQ8I0LGyH3CS7YnFNFlKbwE9G+rVZTGrJtysgOkRprXZiY8xi5BJAzD6g2uelo1cBre3E+kz2yWcsg8+7wI+D5dVlAmkkx5wjiWFOGQpzmORjIv9klYFCP4brHkurUe2wJNeLo0Y5Lo4ptnZXx3sk5u7yu0nQuK3O2lupHeO9IpHw3oLcGP7VRxKr40mCngZdUQ3VBM0NsU4LIakqg/YvmejL8n5ZG2ADlFrnDMdk3/P6lsjiJGeo3qSlcAvsUP5nlMndG+yoGoZ28pW++oY8fudseDwVEtYOQL/FfGiXQryU+Rcw2kANYXIjIQzU4hVLW7MQ+qj8hfXYkI+sNUtFEwEIGbEeByaoHgNfj2Yh+lqeBTf2hZz1lqWyTEZzSSbyi2vLh5w8uHsINoBUViEWRt+OQCqPGuDLqoZTXNClp7x2eQvlkRXQV95H/0a2qF1WAd92jlwwmfcJDvkZbF6ON7mI/NRIjxYyJg2XxY1i0TaSmoYqsjDsfMX5kHeUfja+yxvyfs8+yum+U5nS+Xfm7SLkUqs+NbOCmG/gK4S8u5bc=
+  template:
+    metadata:
+      name: scg-discord
+      namespace: default

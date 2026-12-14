@@ -69,12 +69,12 @@ public class Card6 extends TargetableCard {
 		}
 
 		private void addMsg() {
-			String msgPlayer = String.format("You have played %s against %s. You got %s for %s.", getName(),
+			String msgPlayer = String.format("You played %s on %s. You swapped cards: you got %s and gave away %s.", getName(),
 					targetPlayer.getDisplayName(), targetPlayersHandCard.getName(), playersOtherCard.getName());
 			String msgTargetPlayer = String.format(
-					"Player %s played %s against you. You gave away %s and just got %s.", getOwner().getDisplayName(),
+					"%s played %s on you. You swapped cards: you gave away %s and got %s.", getOwner().getDisplayName(),
 					getName(), targetPlayersHandCard.getName(), playersOtherCard.getName());
-			String msgOthers = String.format("Player %s played %s against %s.", getOwner().getDisplayName(), getName(),
+			String msgOthers = String.format("%s played %s on %s. They swapped cards.", getOwner().getDisplayName(), getName(),
 					targetPlayer.getDisplayName());
 			Messages.addTo(msgPlayer, getOwner());
 			Messages.addTo(msgTargetPlayer, targetPlayer);

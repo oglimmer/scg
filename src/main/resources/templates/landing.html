@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}" lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title th:text="#{page.title}">SCG – how to play</title>
+<meta name="description" th:content="#{page.description}" />
+<link rel="alternate" hreflang="en" href="?lang=en" />
+<link rel="alternate" hreflang="de" href="?lang=de" />
+<link rel="stylesheet" th:href="@{/css/styles.css}" href="css/styles.css" />
+</head>
+<body>
+
+	<header class="bar">
+		<a class="wordmark" href="#top">SCG</a>
+		<nav class="sections">
+			<a href="#rules" th:text="#{nav.rules}">Rules</a>
+			<a href="#cards" th:text="#{nav.cards}">Cards</a>
+			<a href="#faq" th:text="#{nav.faq}">Questions</a>
+			<a href="#discord" th:text="#{nav.discord}">Play</a>
+		</nav>
+		<nav class="lang" th:aria-label="#{lang.label}">
+			<a href="?lang=en" hreflang="en" lang="en" th:attr="aria-current=${lang == 'en'} ? 'true' : 'false'">EN</a>
+			<a href="?lang=de" hreflang="de" lang="de" th:attr="aria-current=${lang == 'de'} ? 'true' : 'false'">DE</a>
+		</nav>
+	</header>
+
+	<main id="top">
+
+		<section class="hero">
+			<div class="hero-text">
+				<h1><span th:text="#{hero.line1}">Keep one card.</span> <span th:text="#{hero.line2}">Play the other.</span></h1>
+				<p class="lead" th:text="#{hero.lead}">A short game of bluffing and deduction.</p>
+				<p class="actions">
+					<a class="button" href="#rules" th:text="#{hero.toRules}">Learn the rules</a>
+					<a class="button quiet" href="#discord" th:text="#{hero.toDiscord}">Start a game on Discord</a>
+				</p>
+			</div>
+			<div class="hand" role="img" th:aria-label="${#messages.msgWithParams('hero.cardsAlt', n)}">
+				<img th:src="@{/cards/1.png}" alt="" width="600" height="900" />
+				<img th:src="@{/cards/7.png}" alt="" width="600" height="900" />
+			</div>
+		</section>
+
+		<section id="rules" class="rules">
+			<div class="block">
+				<h2 th:text="#{setup.title}">Before the first turn</h2>
+				<p th:text="#{setup.text}">The deck has 16 cards.</p>
+			</div>
+
+			<div class="block">
+				<h2 th:text="#{turn.title}">Your turn</h2>
+				<ol class="steps">
+					<li th:each="i : ${#numbers.sequence(1, 4)}">
+						<h3 th:text="#{${'turn.' + i + '.title'}}">Draw</h3>
+						<p th:text="#{${'turn.' + i + '.text'}}">You draw a second card.</p>
+					</li>
+				</ol>
+			</div>
+
+			<div class="block">
+				<h2 th:text="#{win.title}">How you win</h2>
+				<div class="win">
+					<p th:text="#{win.out}">Knock the others out.</p>
+					<p th:text="#{win.deck}">Or hold the highest card.</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="cards" class="cards">
+			<h2 th:text="#{cards.title}">The cards</h2>
+			<p class="intro" th:text="#{cards.lead}">The number counts only at the end.</p>
+
+			<figure class="deck">
+				<figcaption th:text="#{cards.deck}">The deck: 16 cards</figcaption>
+				<ol>
+					<th:block th:each="card : ${cards}">
+						<li th:each="copy : ${#numbers.sequence(1, cardCounts[card.no - 1])}" th:text="${card.no}"
+							th:title="${card.name}" th:classappend="${copy == 1} ? 'first'">1</li>
+					</th:block>
+				</ol>
+			</figure>
+
+			<ol class="card-list">
+				<li th:each="card : ${cards}" th:id="${'card-' + card.no}">
+					<img th:src="@{/cards/{no}.png(no=${card.no})}" th:alt="${card.name}" width="600" height="900"
+						loading="lazy" />
+					<div class="card-text">
+						<h3><span class="no" th:text="${card.no}">1</span> <span th:text="${card.name}">Name</span></h3>
+						<p class="count" th:text="#{cards.count(${cardCounts[card.no - 1]})}">5 in the deck</p>
+						<p class="rule" th:text="${#messages.msgWithParams('card.' + card.no + '.rule', n)}">Rule</p>
+						<p class="tip"><strong th:text="#{cards.tip}">Tip</strong>
+							<span th:text="${#messages.msgWithParams('card.' + card.no + '.tip', n)}">Tip text</span></p>
+					</div>
+				</li>
+			</ol>
+		</section>
+
+		<section id="faq" class="faq">
+			<h2 th:text="#{faq.title}">Questions</h2>
+			<details th:each="q : ${ {'protected', 'played', 'protectEnd', 'forced', 'spare', 'tie'} }">
+				<summary th:text="${#messages.msgWithParams('faq.' + q + '.q', n)}">Question</summary>
+				<p th:text="${#messages.msgWithParams('faq.' + q + '.a', n)}">Answer</p>
+			</details>
+		</section>
+
+		<section id="discord" class="discord">
+			<h2 th:text="#{discord.title}">Play on Discord</h2>
+			<p th:text="#{discord.lead}">You need a Discord server with the SCG bot.</p>
+			<ol class="steps">
+				<li th:each="i : ${#numbers.sequence(1, 4)}"><p th:text="#{${'discord.' + i}}">Step</p></li>
+			</ol>
+			<p class="note" th:text="#{discord.note}">Allow private messages.</p>
+		</section>
+
+	</main>
+
+	<footer class="foot">
+		<span th:text="${version}">V1</span> <a href="https://oglimmer.de">oglimmer.de</a>
+	</footer>
+</body>
+</html>

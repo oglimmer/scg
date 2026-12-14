@@ -36,14 +36,13 @@ public class PrinterDebugGame {
 		buff.append("GameId:").append(game.getId()).append(PrinterGamePlan.CR);
 		Player currentPlayer = game.getTurn().getCurrentPlayer();
 		if (currentPlayer != null) {
-			buff.append("current:").append(currentPlayer.getNo()).append('/').append(currentPlayer.getEmail())
+			buff.append("current:").append(currentPlayer.getNo()).append('/').append(currentPlayer.getName())
 					.append(PrinterGamePlan.CR);
 		}
 	}
 
 	private void addPlayer(Player p) {
-		buff.append(p.getNo()).append(" - ").append(p.getEmail()).append(" (<a href='Select.action?gid=")
-				.append(game.getId()).append("&pid=").append(p.getId()).append("'>").append(p.getId()).append("</a>):");
+		buff.append(p.getNo()).append(" - ").append(p.getName()).append(" (").append(p.getId()).append("):");
 		addPlayerStatus(p);
 		addCards(p);
 		buff.append(PrinterGamePlan.CR);

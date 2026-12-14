@@ -47,11 +47,15 @@ public class Card5 extends TargetableCard {
 	}
 
 	private void addMsg(Player player, final Player otherPlayer, Card dropped) {
-		String msgPlayer = "You have played " + getName() + " against " + otherPlayer.getDisplayName()
-				+ ". He dropped " + dropped.getName();
-		String msgOthers = "Player " + player.getDisplayName() + " played " + getName() + " against "
-				+ otherPlayer.getDisplayName() + ", so he lost " + dropped.getName();
-		Messages.addTo(msgPlayer, player);
+		boolean self = player == otherPlayer;
+		// if the dropped card put them out, that card already said so
+		String result = otherPlayer.isDead() ? "" : " They dropped " + dropped.getName() + " and drew a new card.";
+		String msgPlayer = "You played " + getName() + " on " + otherPlayer.getDisplayName() + "." + result;
+		String msgOthers = player.getDisplayName() + " played " + getName() + " on "
+				+ (self ? "themselves" : otherPlayer.getDisplayName()) + "." + result;
+		if (!self) { // on self the target message below already says it
+			Messages.addTo(msgPlayer, player);
+		}
 		// No message to otherPlayer at this point
 		Messages.addNotTo(msgOthers, player, otherPlayer);
 	}
@@ -72,8 +76,11 @@ public class Card5 extends TargetableCard {
 		}
 
 		private void addMsg(Card newCard) {
-			String msgTargetPlayer = String.format("Player %s played %s against you. You lost %s and got %s.",
-					originPlayer.getDisplayName(), getName(), toRemoveCard.getName(), newCard.getName());
+			String msgTargetPlayer = targetPlayer == originPlayer
+					? String.format("You played %s on yourself. You dropped %s and got %s.", getName(),
+							toRemoveCard.getName(), newCard.getName())
+					: String.format("%s played %s on you. You dropped %s and got %s.", originPlayer.getDisplayName(),
+							getName(), toRemoveCard.getName(), newCard.getName());
 			Messages.addTo(msgTargetPlayer, targetPlayer);
 		}
 

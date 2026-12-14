@@ -150,20 +150,20 @@ public class Card3 extends TargetableCard {
 		}
 
 		protected String addWhoDidWhat() {
-			return String.format("You played %s against %s.", getName(), target.getDisplayName());
+			return String.format("You played %s on %s.", getName(), target.getDisplayName());
 		}
 
 		protected String addTargetGotKilled() {
-			return String.format("You won as your %s beat his %s.", initiatorsCard.getName(), targetsCard.getName());
+			return String.format("Your %s beats their %s. They are out.", initiatorsCard.getName(), targetsCard.getName());
 		}
 
 		protected String addInitiatorGotKilled() {
-			return String.format("You died as your %s lost against his %s.", initiatorsCard.getName(),
+			return String.format("Your %s loses against their %s. You are out.", initiatorsCard.getName(),
 					targetsCard.getName());
 		}
 
 		protected String addTie() {
-			return String.format("Nobody died as you both have %s.", initiatorsCard.getName());
+			return String.format("You both have %s. Nobody is out.", initiatorsCard.getName());
 		}
 	}
 
@@ -174,20 +174,20 @@ public class Card3 extends TargetableCard {
 		}
 
 		protected String addWhoDidWhat() {
-			return String.format("%s played %s against you.", initiator.getDisplayName(), getName());
+			return String.format("%s played %s on you.", initiator.getDisplayName(), getName());
 		}
 
 		protected String addTargetGotKilled() {
-			return String.format("You died as his %s beat your %s.", initiatorsCard.getName(), targetsCard.getName());
+			return String.format("Their %s beats your %s. You are out.", initiatorsCard.getName(), targetsCard.getName());
 		}
 
 		protected String addInitiatorGotKilled() {
-			return String.format("You won as his %s lost against your %s.", initiatorsCard.getName(),
+			return String.format("Their %s loses against your %s. They are out.", initiatorsCard.getName(),
 					targetsCard.getName());
 		}
 
 		protected String addTie() {
-			return String.format("Nobody died as you both have %s.", initiatorsCard.getName());
+			return String.format("You both have %s. Nobody is out.", initiatorsCard.getName());
 		}
 	}
 
@@ -198,20 +198,20 @@ public class Card3 extends TargetableCard {
 		}
 
 		protected String addWhoDidWhat() {
-			return String.format("%s played %s against %s.", initiator.getDisplayName(), getName(),
+			return String.format("%s played %s on %s.", initiator.getDisplayName(), getName(),
 					target.getDisplayName());
 		}
 
 		protected String addTargetGotKilled() {
-			return String.format("%s died.", target.getDisplayName());
+			return String.format("%s is out.", target.getDisplayName());
 		}
 
 		protected String addInitiatorGotKilled() {
-			return String.format("%s died.", initiator.getDisplayName());
+			return String.format("%s is out.", initiator.getDisplayName());
 		}
 
 		protected String addTie() {
-			return String.format("Tie, nobody died.");
+			return String.format("It is a tie. Nobody is out.");
 		}
 	}
 }

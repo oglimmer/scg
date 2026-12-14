@@ -29,8 +29,9 @@ public class Card4 extends Card {
 	}
 
 	private void addMsg(Player player) {
-		String msgPlayer = "You have played " + getName() + ".";
-		String msgOthers = "Player " + player.getDisplayName() + " played " + getName() + ".";
+		String msgPlayer = "You played " + getName() + ". Nobody can target you until your next turn.";
+		String msgOthers = player.getDisplayName() + " played " + getName()
+				+ ". Nobody can target them until their next turn.";
 		Messages.addTo(msgPlayer, player);
 		Messages.addNotTo(msgOthers, player);
 	}

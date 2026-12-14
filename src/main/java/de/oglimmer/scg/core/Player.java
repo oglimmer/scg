@@ -5,32 +5,33 @@ import java.io.Serializable;
 import lombok.Data;
 import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
-import de.oglimmer.scg.email.EmailSender;
+import de.oglimmer.scg.discord.DiscordSender;
 
 @Data
 @ToString(exclude = { "game", "messages" })
 @Slf4j
 public class Player implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 2L;
 
 	private String id = Integer.toHexString((int) (Math.random() * 1000000));
 	private int no;
-	private String email;
+	private String name;
+	private String discordId;
 	private Game game;
 	private Messages messages;
 
 	private CardHand cardHand = new CardHand(this);
 
-	public Player(int no, String email, Game game) {
+	public Player(int no, String name, Game game) {
 		this.no = no;
-		this.email = email;
+		this.name = name;
 		this.game = game;
 		messages = new Messages(game);
 	}
 
 	public String getDisplayName() {
-		return email;
+		return name;
 	}
 
 	public boolean isDead() {
@@ -39,7 +40,7 @@ public class Player implements Serializable {
 
 	protected void killPlayer() {
 		cardHand.moveAllToOpenStack();
-		EmailSender.sendPlain(this, "Your are dead", messages.getAll());
+		DiscordSender.sendOut(this);
 		log.debug("{} is dead", this);
 	}
 
